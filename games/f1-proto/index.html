@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F1 Proto — Drive Feel Test</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #3a4a3f; }
+  canvas { display: block; }
+
+  /* Tuning panel */
+  #panel {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    width: 280px;
+    background: rgba(18, 22, 20, 0.82);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: #e9efe9;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    user-select: none;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+    z-index: 10;
+  }
+  #panel h1 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #9fe0b0;
+    margin-bottom: 4px;
+  }
+  #panel .hint {
+    font-size: 11px;
+    color: #9aa6a0;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+  .row { margin-bottom: 12px; }
+  .row label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+  }
+  .row .name { color: #cfe9d4; }
+  .row .val {
+    font-variant-numeric: tabular-nums;
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 12px;
+    color: #ffffff;
+    background: rgba(255,255,255,0.08);
+    padding: 1px 7px;
+    border-radius: 5px;
+  }
+  input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 5px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.18);
+    outline: none;
+    cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #7fe0a0;
+    border: 2px solid #1b2420;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  #resetBtn {
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    background: rgba(127,224,160,0.14);
+    color: #d6f5de;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  #resetBtn:hover { background: rgba(127,224,160,0.28); }
+  #resetBtn:active { transform: translateY(1px); }
+
+  #readout {
+    position: fixed;
+    bottom: 14px;
+    left: 14px;
+    color: rgba(255,255,255,0.55);
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 12px;
+    z-index: 10;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="panel">
+  <h1>Drive Feel</h1>
+  <div class="hint">Arrows or WASD to drive. Tune live while driving.</div>
+
+  <div class="row">
+    <label><span class="name">Acceleration</span><span class="val" id="accelVal"></span></label>
+    <input type="range" id="accel" min="100" max="1200" step="10">
+  </div>
+  <div class="row">
+    <label><span class="name">Max speed</span><span class="val" id="maxSpeedVal"></span></label>
+    <input type="range" id="maxSpeed" min="100" max="1400" step="10">
+  </div>
+  <div class="row">
+    <label><span class="name">Turn speed</span><span class="val" id="turnSpeedVal"></span></label>
+    <input type="range" id="turnSpeed" min="1" max="8" step="0.1">
+  </div>
+  <div class="row">
+    <label><span class="name">Grip / traction</span><span class="val" id="gripVal"></span></label>
+    <input type="range" id="grip" min="0.2" max="12" step="0.1">
+  </div>
+  <div class="row">
+    <label><span class="name">Friction</span><span class="val" id="frictionVal"></span></label>
+    <input type="range" id="friction" min="0" max="3" step="0.05">
+  </div>
+
+  <button id="resetBtn">Reset car</button>
+</div>
+
+<div id="readout"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const canvas = document.getElementById("game");
+  const ctx = canvas.getContext("2d");
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // --- Tunable params (starting values: drifty & fun) ---
+  const params = {
+    accel: 520,      // forward acceleration (px/s^2)
+    maxSpeed: 800,   // speed cap (px/s)
+    turnSpeed: 3.4,  // steering rate (rad/s at speed)
+    grip: 3.2,       // how fast velocity aligns to heading (low = slidey)
+    friction: 0.8,   // velocity decay when coasting (per second factor)
+  };
+
+  // Wire up sliders <-> params, with live numeric readouts.
+  const sliders = [
+    { id: "accel",     key: "accel",     dec: 0 },
+    { id: "maxSpeed",  key: "maxSpeed",  dec: 0 },
+    { id: "turnSpeed", key: "turnSpeed", dec: 1 },
+    { id: "grip",      key: "grip",      dec: 1 },
+    { id: "friction",  key: "friction",  dec: 2 },
+  ];
+  sliders.forEach(function (s) {
+    const input = document.getElementById(s.id);
+    const valEl = document.getElementById(s.id + "Val");
+    input.value = params[s.key];
+    valEl.textContent = Number(params[s.key]).toFixed(s.dec);
+    input.addEventListener("input", function () {
+      params[s.key] = parseFloat(input.value);
+      valEl.textContent = params[s.key].toFixed(s.dec);
+    });
+  });
+
+  // --- Car state ---
+  const car = {
+    x: 0, y: 0,     // position
+    vx: 0, vy: 0,   // velocity vector
+    angle: 0,       // heading (radians); 0 = pointing right
+    w: 40, h: 20,
+  };
+
+  function resetCar() {
+    car.x = canvas.width / 2;
+    car.y = canvas.height / 2;
+    car.vx = 0;
+    car.vy = 0;
+    car.angle = -Math.PI / 2; // point "up" on screen to start
+  }
+  resetCar();
+  document.getElementById("resetBtn").addEventListener("click", resetCar);
+
+  // --- Input ---
+  const keys = {};
+  function isDown(list) { return list.some(function (k) { return keys[k]; }); }
+  window.addEventListener("keydown", function (e) {
+    const k = e.key.toLowerCase();
+    keys[k] = true;
+    // Stop arrow keys from scrolling the page.
+    if (["arrowup", "arrowdown", "arrowleft", "arrowright"].indexOf(k) !== -1) {
+      e.preventDefault();
+    }
+  });
+  window.addEventListener("keyup", function (e) {
+    keys[e.key.toLowerCase()] = false;
+  });
+
+  // --- Physics update ---
+  function update(dt) {
+    const forward = isDown(["arrowup", "w"]);
+    const back = isDown(["arrowdown", "s"]);
+    const left = isDown(["arrowleft", "a"]);
+    const right = isDown(["arrowright", "d"]);
+
+    // Heading unit vectors
+    const fx = Math.cos(car.angle);
+    const fy = Math.sin(car.angle);
+
+    // Current speed and direction of motion
+    let speed = Math.hypot(car.vx, car.vy);
+    // Signed speed along the car's facing direction (for reverse handling)
+    const forwardSpeed = car.vx * fx + car.vy * fy;
+
+    // Steering: scales with how fast you're going (can't turn while parked).
+    // Steer relative to direction of travel so reverse steers naturally.
+    if (left || right) {
+      const steerDir = (right ? 1 : 0) - (left ? 1 : 0);
+      const speedFactor = Math.min(speed / 120, 1); // ramp in steering with speed
+      const dirSign = forwardSpeed >= 0 ? 1 : -1;    // invert when reversing
+      car.angle += steerDir * params.turnSpeed * speedFactor * dirSign * dt;
+    }
+
+    // Acceleration / braking along heading
+    if (forward) {
+      car.vx += fx * params.accel * dt;
+      car.vy += fy * params.accel * dt;
+    }
+    if (back) {
+      // Brake if moving forward, otherwise accelerate in reverse (slower)
+      const reverseAccel = params.accel * 0.6;
+      car.vx -= fx * reverseAccel * dt;
+      car.vy -= fy * reverseAccel * dt;
+    }
+
+    // --- DRIFT: blend velocity toward heading based on grip ---
+    // Split velocity into forward (along heading) and lateral (sideways).
+    speed = Math.hypot(car.vx, car.vy);
+    if (speed > 0.01) {
+      const fwdComp = car.vx * fx + car.vy * fy;   // along heading
+      const lx = -fy, ly = fx;                     // left/lateral unit
+      const latComp = car.vx * lx + car.vy * ly;   // sideways slide
+
+      // Lateral velocity bleeds off at a rate set by grip.
+      // Low grip -> slide persists (drift). High grip -> snaps to heading.
+      const latRetained = Math.exp(-params.grip * dt);
+      const newLat = latComp * latRetained;
+
+      car.vx = fx * fwdComp + lx * newLat;
+      car.vy = fy * fwdComp + ly * newLat;
+    }
+
+    // --- Friction (coasting decay) ---
+    if (!forward && !back) {
+      const decay = Math.exp(-params.friction * dt);
+      car.vx *= decay;
+      car.vy *= decay;
+    }
+
+    // --- Clamp to max speed ---
+    speed = Math.hypot(car.vx, car.vy);
+    if (speed > params.maxSpeed) {
+      const scale = params.maxSpeed / speed;
+      car.vx *= scale;
+      car.vy *= scale;
+    }
+
+    // --- Integrate position ---
+    car.x += car.vx * dt;
+    car.y += car.vy * dt;
+
+    // --- Screen wrap ---
+    const m = 30; // margin so it fully leaves before wrapping
+    if (car.x < -m) car.x = canvas.width + m;
+    if (car.x > canvas.width + m) car.x = -m;
+    if (car.y < -m) car.y = canvas.height + m;
+    if (car.y > canvas.height + m) car.y = -m;
+  }
+
+  // --- Render ---
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.save();
+    ctx.translate(car.x, car.y);
+    ctx.rotate(car.angle);
+
+    // Body
+    ctx.fillStyle = "#e63946";
+    ctx.strokeStyle = "rgba(0,0,0,0.35)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.rect(-car.w / 2, -car.h / 2, car.w, car.h);
+    ctx.fill();
+    ctx.stroke();
+
+    // Forward indicator (triangle pointing in heading direction)
+    ctx.fillStyle = "#fff";
+    ctx.beginPath();
+    ctx.moveTo(car.w / 2, 0);          // nose tip
+    ctx.lineTo(car.w / 2 - 12, -7);
+    ctx.lineTo(car.w / 2 - 12, 7);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
+
+    // Speed readout
+    const speed = Math.hypot(car.vx, car.vy);
+    document.getElementById("readout").textContent =
+      "speed " + speed.toFixed(0) + " px/s";
+  }
+
+  // --- Main loop with delta-time (frame-rate independent) ---
+  let last = performance.now();
+  function frame(now) {
+    let dt = (now - last) / 1000;
+    last = now;
+    // Guard against huge jumps (tab switch, etc.)
+    if (dt > 0.05) dt = 0.05;
+
+    update(dt);
+    draw();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
