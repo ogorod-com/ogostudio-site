@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F1 Proto — Track (follow camera)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #27ae60; }
+  canvas { display: block; }
+
+  #hud {
+    position: fixed;
+    top: 14px; left: 14px;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Arial, sans-serif;
+    font-size: 13px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    user-select: none;
+    pointer-events: none;
+    z-index: 10;
+  }
+  #hud .controls { color: rgba(255,255,255,0.75); margin-top: 4px; font-size: 12px; }
+  #speed {
+    position: fixed;
+    bottom: 16px; left: 16px;
+    color: #fff;
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 26px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.55);
+    user-select: none;
+    pointer-events: none;
+    z-index: 10;
+  }
+  #speed small { font-size: 13px; opacity: 0.7; }
+  #loading {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-family: -apple-system, Arial, sans-serif; font-size: 18px;
+    background: #27ae60; z-index: 20;
+  }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud">
+  <div><strong>F1 Proto — Track</strong></div>
+  <div class="controls">Arrows / WASD to drive &nbsp;·&nbsp; R = reset car</div>
+</div>
+<div id="speed">0 <small>px/s</small></div>
+<div id="loading">Loading track…</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ========================================================================
+  // TRACK DATA  — edit this grid to change the circuit. It's just a map.
+  // Each character is one tile. The loop is validated to connect.
+  //   .  grass (off-track)        H  straight ↔          V  straight ↕
+  //   a  corner ┌ (road exits bottom+right)   b  corner ┐ (bottom+left)
+  //   c  corner ┘ (top+left)                  d  corner └ (top+right)
+  // Shape: long top straight → tight hairpin on the right → return detour.
+  // ========================================================================
+  const GRID = [
+    "...............",
+    ".aHHHHHHHHHHHb.",   // main straight (drive east), hairpin entry at right
+    ".V...........V.",
+    ".V..aHHHHHHHHc.",   // return straight (drive west)
+    ".V..V..........",
+    ".dHHc..........",   // lower straight + climb back up the left side
+    "...............",
+  ];
+
+  // Map each tile code to its Kenney asphalt PNG (CC0).
+  const TILE_DIR = "assets/Tiles/Asphalt road/";
+  const TILE_SRC = {
+    H: "road_asphalt02.png", // horizontal straight
+    V: "road_asphalt01.png", // vertical straight
+    a: "road_asphalt03.png", // corner ┌  (bottom+right)
+    b: "road_asphalt05.png", // corner ┐  (bottom+left)
+    c: "road_asphalt25.png", // corner ┘  (top+left)
+    d: "road_asphalt24.png", // corner └  (top+right)
+  };
+
+  const TILE = 128;          // world size of one tile (px), matches sprite size
+  const GRASS = "#27ae60";   // off-track fill, matches Kenney grass tiles
+
+  // ========================================================================
+  // CAR PHYSICS — reused EXACTLY from index.html (the tuned feel prototype).
+  // Baked-in tuned values (no sliders here): 520 / 800 / 3.4 / 3.2 / 0.80
+  // ========================================================================
+  const P = {
+    accel: 520,      // forward acceleration (px/s^2)
+    maxSpeed: 800,   // speed cap (px/s)
+    turnSpeed: 3.4,  // steering rate (rad/s at speed)
+    grip: 3.2,       // how fast velocity aligns to heading (low = slidey)
+    friction: 0.80,  // velocity decay when coasting (per second factor)
+  };
+
+  // ----- Assets -----
+  const carImg = new Image();
+  const tileImgs = {};
+  const sources = [];
+  Object.keys(TILE_SRC).forEach(function (k) {
+    const img = new Image();
+    tileImgs[k] = img;
+    sources.push({ img: img, src: TILE_DIR + TILE_SRC[k] });
+  });
+  sources.push({ img: carImg, src: "assets/Cars/car_red_1.png" });
+
+  const canvas = document.getElementById("game");
+  const ctx = canvas.getContext("2d");
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // Car visual size (sprite is 71x131, points UP by default).
+  const CAR_LEN = 84;                      // drawn length (along sprite's up axis)
+  const CAR_W = CAR_LEN * (71 / 131);      // keep aspect ratio
+
+  // ----- Car state -----
+  const car = { x: 0, y: 0, vx: 0, vy: 0, angle: 0 };
+
+  function tileCenter(row, col) {
+    return { x: col * TILE + TILE / 2, y: row * TILE + TILE / 2 };
+  }
+  function resetCar() {
+    const start = tileCenter(1, 3);  // on the main straight, a few tiles in
+    car.x = start.x; car.y = start.y;
+    car.vx = 0; car.vy = 0;
+    car.angle = 0;                   // 0 = pointing right (east) = along the straight
+  }
+  resetCar();
+
+  // ----- Camera (follows the car; car stays roughly centered) -----
+  let camX = car.x, camY = car.y;
+
+  // ----- Input -----
+  const keys = {};
+  function isDown(list) { return list.some(function (k) { return keys[k]; }); }
+  window.addEventListener("keydown", function (e) {
+    const k = e.key.toLowerCase();
+    keys[k] = true;
+    if (k === "r") resetCar();
+    if (["arrowup", "arrowdown", "arrowleft", "arrowright"].indexOf(k) !== -1) e.preventDefault();
+  });
+  window.addEventListener("keyup", function (e) { keys[e.key.toLowerCase()] = false; });
+
+  // ========================================================================
+  // PHYSICS UPDATE — identical model to index.html (momentum + drift).
+  // ========================================================================
+  function update(dt) {
+    const forward = isDown(["arrowup", "w"]);
+    const back = isDown(["arrowdown", "s"]);
+    const left = isDown(["arrowleft", "a"]);
+    const right = isDown(["arrowright", "d"]);
+
+    const fx = Math.cos(car.angle);
+    const fy = Math.sin(car.angle);
+
+    let speed = Math.hypot(car.vx, car.vy);
+    const forwardSpeed = car.vx * fx + car.vy * fy;
+
+    // Steering scales with speed, and inverts when reversing.
+    if (left || right) {
+      const steerDir = (right ? 1 : 0) - (left ? 1 : 0);
+      const speedFactor = Math.min(speed / 120, 1);
+      const dirSign = forwardSpeed >= 0 ? 1 : -1;
+      car.angle += steerDir * P.turnSpeed * speedFactor * dirSign * dt;
+    }
+
+    // Accelerate / brake-reverse along heading.
+    if (forward) { car.vx += fx * P.accel * dt; car.vy += fy * P.accel * dt; }
+    if (back) {
+      const reverseAccel = P.accel * 0.6;
+      car.vx -= fx * reverseAccel * dt; car.vy -= fy * reverseAccel * dt;
+    }
+
+    // DRIFT: bleed off lateral (sideways) velocity at a rate set by grip.
+    speed = Math.hypot(car.vx, car.vy);
+    if (speed > 0.01) {
+      const fwdComp = car.vx * fx + car.vy * fy;
+      const lx = -fy, ly = fx;
+      const latComp = car.vx * lx + car.vy * ly;
+      const latRetained = Math.exp(-P.grip * dt);
+      const newLat = latComp * latRetained;
+      car.vx = fx * fwdComp + lx * newLat;
+      car.vy = fy * fwdComp + ly * newLat;
+    }
+
+    // Friction (coasting decay).
+    if (!forward && !back) {
+      const decay = Math.exp(-P.friction * dt);
+      car.vx *= decay; car.vy *= decay;
+    }
+
+    // Clamp to max speed.
+    speed = Math.hypot(car.vx, car.vy);
+    if (speed > P.maxSpeed) {
+      const s = P.maxSpeed / speed;
+      car.vx *= s; car.vy *= s;
+    }
+
+    // Integrate position (open world — no screen wrap; free to drive on grass).
+    car.x += car.vx * dt;
+    car.y += car.vy * dt;
+
+    // Camera: gentle lookahead in the direction of travel, smoothed toward car.
+    const targetX = car.x + car.vx * 0.18;
+    const targetY = car.y + car.vy * 0.18;
+    const follow = Math.min(1, 9 * dt);
+    camX += (targetX - camX) * follow;
+    camY += (targetY - camY) * follow;
+  }
+
+  // ========================================================================
+  // RENDER
+  // ========================================================================
+  function draw() {
+    // Grass everywhere (screen space).
+    ctx.fillStyle = GRASS;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.save();
+    ctx.translate(canvas.width / 2 - camX, canvas.height / 2 - camY);
+
+    // Road tiles (only draw what's near the viewport).
+    const left = camX - canvas.width / 2 - TILE;
+    const right = camX + canvas.width / 2 + TILE;
+    const top = camY - canvas.height / 2 - TILE;
+    const bottom = camY + canvas.height / 2 + TILE;
+    for (let r = 0; r < GRID.length; r++) {
+      for (let c = 0; c < GRID[r].length; c++) {
+        const code = GRID[r][c];
+        if (code === ".") continue;
+        const wx = c * TILE, wy = r * TILE;
+        if (wx > right || wx + TILE < left || wy > bottom || wy + TILE < top) continue;
+        ctx.drawImage(tileImgs[code], wx, wy, TILE, TILE);
+      }
+    }
+
+    // Car — sprite points UP, physics angle 0 = right, so add 90°.
+    ctx.save();
+    ctx.translate(car.x, car.y);
+    ctx.rotate(car.angle + Math.PI / 2);
+    ctx.drawImage(carImg, -CAR_W / 2, -CAR_LEN / 2, CAR_W, CAR_LEN);
+    ctx.restore();
+
+    ctx.restore();
+
+    // HUD speed.
+    const speed = Math.hypot(car.vx, car.vy);
+    document.getElementById("speed").innerHTML =
+      Math.round(speed) + ' <small>px/s</small>';
+  }
+
+  // ========================================================================
+  // MAIN LOOP — delta-time, frame-rate independent.
+  // ========================================================================
+  let last = performance.now();
+  function frame(now) {
+    let dt = (now - last) / 1000;
+    last = now;
+    if (dt > 0.05) dt = 0.05;  // guard against tab-switch jumps
+    update(dt);
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  // Load all assets, then start.
+  let loaded = 0;
+  sources.forEach(function (s) {
+    s.img.onload = function () {
+      loaded++;
+      if (loaded === sources.length) {
+        document.getElementById("loading").style.display = "none";
+        last = performance.now();
+        requestAnimationFrame(frame);
+      }
+    };
+    s.img.onerror = function () {
+      document.getElementById("loading").textContent = "Failed to load: " + s.src;
+    };
+    s.img.src = s.src;
+  });
+})();
+</script>
+</body>
+</html>
