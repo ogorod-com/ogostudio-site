@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy policy · Ogo Studio</title>
-  <meta name="description" content="Privacy policy for GeoFlag and Ogo Studio. The game runs offline and collects no personal information.">
+  <meta name="description" content="Privacy policy for GeoFlag and Ogo Studio. GeoFlag connects to no Ogo Studio server and collects no personal information.">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Privacy policy · Ogo Studio">
-  <meta property="og:description" content="Privacy policy for GeoFlag and Ogo Studio. The game runs offline and collects no personal information.">
+  <meta property="og:description" content="Privacy policy for GeoFlag and Ogo Studio. GeoFlag connects to no Ogo Studio server and collects no personal information.">
   <meta property="og:image" content="https://ogorod-com.github.io/ogostudio-site/assets/og/og-default.png">
   <meta property="og:url" content="https://ogorod-com.github.io/ogostudio-site/privacy.html">
   <meta name="twitter:card" content="summary_large_image">
@@ -55,16 +55,16 @@
     <div class="container page-main">
       <div class="prose">
         <h1>Privacy policy</h1>
-        <p class="legal-updated">Last updated: May 2026</p>
+        <p class="legal-updated">Last updated: July 2026</p>
         <p>Ogo Studio ("we", "us", "our") developed GeoFlag and other games as educational desktop applications. This privacy policy explains how we handle information when you use our games.</p>
 
         <h2>Information we collect</h2>
-        <p>Our games do not collect, store, or transmit any personal information. They operate entirely offline on your device.</p>
+        <p>Our games do not collect, store, or transmit any personal information to Ogo Studio. GeoFlag's own game logic runs entirely offline on your device and connects to no Ogo Studio server. The only data that leaves your device is achievement unlock data, synced through your local Steam client under Valve's own privacy policy, as described in the Steam platform section below.</p>
         <p>All game progress, player profiles, preferences, and statistics are stored locally on your device. This data never leaves your computer and is not accessible to us or any third party.</p>
 
         <h2>Steam platform</h2>
-        <!-- TRUTH: GeoFlag makes zero external requests after font self-host commit 2b9e3ab; no Steam data features in v1.0 per CLAUDE.md -->
-        <p>If you purchased our game through Steam, your interaction with the Steam platform is governed by Valve Corporation's privacy policy. We do not receive personal information from Steam. GeoFlag does not currently use Steam Achievements, Leaderboards, or Cloud Saves. If a future version adds these, they would be handled by Steam's infrastructure under Valve's privacy policy, available at <a href="https://store.steampowered.com/privacy_agreement/" target="_blank" rel="noopener noreferrer">store.steampowered.com/privacy_agreement/</a>.</p>
+        <!-- TRUTH: GeoFlag ships 25 Steam Achievements (src/achievements.js + src/shared/steam.js) synced client-side via Steam's own API; GeoFlag's own code makes zero external network requests; no Steam Leaderboards or Cloud Saves -->
+        <p>If you purchased our game through Steam, your interaction with the Steam platform is governed by Valve Corporation's privacy policy. We do not receive personal information from Steam. GeoFlag includes 25 Steam Achievements. When you unlock one, it is recorded locally on your device and synced to your Steam profile through Steam's own systems, handled by Valve under Steam's privacy policy. Ogo Studio does not operate any servers and does not receive or store this information. GeoFlag does not use Steam Leaderboards or Cloud Saves. Valve's privacy policy is available at <a href="https://store.steampowered.com/privacy_agreement/" target="_blank" rel="noopener noreferrer">store.steampowered.com/privacy_agreement/</a>.</p>
 
         <h2>Children's privacy</h2>
         <p>Our games are designed as family-friendly educational experiences. Because we do not collect any personal information from any user, including children, no parental consent mechanisms are required under the Children's Online Privacy Protection Act (COPPA) or similar regulations.</p>
