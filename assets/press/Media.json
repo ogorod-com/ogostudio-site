@@ -1,0 +1,843 @@
+{
+  "checked": "2026-12-26",
+  "note": "US English public Steam media inventory. Original JPEGs plus responsive web copies. Silent store loops transcoded from the listed MP4s to H.264 for browsers. FloatLine uses the local 1080p trailer masters and GeoFlag the prior Steam remuxes. Movie IDs, order and running times checked against the live playlists.",
+  "games": {
+    "floatline": {
+      "appId": 5677540,
+      "source": "https://store.steampowered.com/api/appdetails?appids=5677540&cc=us&l=english",
+      "contact": "floatline@ogostudiogames.com",
+      "release": {
+        "coming_soon": true,
+        "date": "May 2027"
+      },
+      "platforms": {
+        "windows": true,
+        "mac": false,
+        "linux": false
+      },
+      "languages": "English, German, Russian, Simplified Chinese",
+      "features": [
+        "Single-player",
+        "Family Sharing"
+      ],
+      "screenshots": [
+        {
+          "file": "screenshots/floatline-01.jpg",
+          "sha256": "fa4553db64d1f64d3f6786e39656c59684534a9eb7b35b2dc254005a7f531c46",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/91b3051ec4573bf44cde2ce564f26f9a93b9fdf9/ss_91b3051ec4573bf44cde2ce564f26f9a93b9fdf9.1920x1080.jpg?t=1798251125",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 0,
+          "caption": "A four-bay factory",
+          "alt": "Cutting stations, roller tables and racks share the factory floor",
+          "websiteCopies": [
+            "../screenshots/floatline-01-480w.webp",
+            "../screenshots/floatline-01-960w.webp",
+            "../screenshots/floatline-01-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/floatline-02.jpg",
+          "sha256": "21db1fabc615abae2c744f73cdcc43d4cbd245a7b0e035fc2380ddd391cb4147",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/77779a0f1f798f58e3d710b8e6b730002da07f29/ss_77779a0f1f798f58e3d710b8e6b730002da07f29.1920x1080.jpg?t=1798251125",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 1,
+          "caption": "Handling a sheet",
+          "alt": "Workers move sheets of glass beside a cutting table",
+          "websiteCopies": [
+            "../screenshots/floatline-02-480w.webp",
+            "../screenshots/floatline-02-960w.webp",
+            "../screenshots/floatline-02-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/floatline-03.jpg",
+          "sha256": "d09b14e4ef78ac8770bbc4b24ddf0478ab5ee714bcac41578cf2af4cca7b4480",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/a0b7250965f0c19c89081b61a3dc8e2ca09e3069/ss_a0b7250965f0c19c89081b61a3dc8e2ca09e3069.1920x1080.jpg?t=1798251125",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 2,
+          "caption": "The first contract",
+          "alt": "An order for cut glass is underway on the factory floor",
+          "websiteCopies": [
+            "../screenshots/floatline-03-480w.webp",
+            "../screenshots/floatline-03-960w.webp",
+            "../screenshots/floatline-03-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/floatline-04.jpg",
+          "sha256": "7ddc05cade2ad9218fe85d04af0d29bd7030ebcbe64c2e6100932971e4390cf1",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/c491fd5351fc893dd889eee2e6cbd795932a9c44/ss_c491fd5351fc893dd889eee2e6cbd795932a9c44.1920x1080.jpg?t=1798251125",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 3,
+          "caption": "A rainy shift",
+          "alt": "Headlights pass a lit glass building after dark",
+          "websiteCopies": [
+            "../screenshots/floatline-04-480w.webp",
+            "../screenshots/floatline-04-960w.webp",
+            "../screenshots/floatline-04-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/floatline-05.jpg",
+          "sha256": "7f6c640e290f528e136f2694d826557f0538bce28e7a1e1f932138db92c208ba",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/972e7561f01a58283e525f384e169f928ebe33c6/ss_972e7561f01a58283e525f384e169f928ebe33c6.1920x1080.jpg?t=1798251125",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 4,
+          "caption": "Equipment catalogue",
+          "alt": "The tablet shows prices for production equipment",
+          "websiteCopies": [
+            "../screenshots/floatline-05-480w.webp",
+            "../screenshots/floatline-05-960w.webp",
+            "../screenshots/floatline-05-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/floatline-06.jpg",
+          "sha256": "56755a306880280b8c4d05815b33425e62d1ea06aecb9eacd8b5770fc0eea6a8",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/6a6af91b201d1cf5cf9fbbd737aa9cbc36de986f/ss_6a6af91b201d1cf5cf9fbbd737aa9cbc36de986f.1920x1080.jpg?t=1798251125",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 5,
+          "caption": "On the cutting floor",
+          "alt": "A worker guides glass beside the cutter and staging racks",
+          "websiteCopies": [
+            "../screenshots/floatline-06-480w.webp",
+            "../screenshots/floatline-06-960w.webp",
+            "../screenshots/floatline-06-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/floatline-07.jpg",
+          "sha256": "6b8f85d8066a4e836fccb8992acb6be908cca26c1bd66d0eddfa6735c9efd2b1",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/fffd1fd74554754d9e0d104eb2fb608363bc6144/ss_fffd1fd74554754d9e0d104eb2fb608363bc6144.1920x1080.jpg?t=1798251125",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 6,
+          "caption": "Crew assignments",
+          "alt": "Production roles and station assignments on the workshop floor",
+          "websiteCopies": [
+            "../screenshots/floatline-07-480w.webp",
+            "../screenshots/floatline-07-960w.webp",
+            "../screenshots/floatline-07-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/floatline-08.jpg",
+          "sha256": "1e80cc3c566ef0183ae921f8feb8be59f3d21973c77f85bcc164927390edcf04",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/42ead692a9eb4e97abe5a59ae6280f2c6a9502df/ss_42ead692a9eb4e97abe5a59ae6280f2c6a9502df.1920x1080.jpg?t=1798251125",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 7,
+          "caption": "Keeping the line moving",
+          "alt": "Workers and loaded racks beside connected machines",
+          "websiteCopies": [
+            "../screenshots/floatline-08-480w.webp",
+            "../screenshots/floatline-08-960w.webp",
+            "../screenshots/floatline-08-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/floatline-09.jpg",
+          "sha256": "d0397e0d6e02504f1ca2fefe2e97fe1e52515daeef4e2a8c5df542400b684998",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/05e03219a85f497bd62fd8f8a5ff0d4a0f6cb847/ss_05e03219a85f497bd62fd8f8a5ff0d4a0f6cb847.1920x1080.jpg?t=1798251125",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 8,
+          "caption": "Three production lines",
+          "alt": "Parallel stations with room to carry sheets between them",
+          "websiteCopies": [
+            "../screenshots/floatline-09-480w.webp",
+            "../screenshots/floatline-09-960w.webp",
+            "../screenshots/floatline-09-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/floatline-10.jpg",
+          "sha256": "617b1d0fa32c321275a2adb3fc148d72de1d2b6154dff830f1069ed7eb32b7d3",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/67aac25944bcabbb0752873a519327186907219e/ss_67aac25944bcabbb0752873a519327186907219e.1920x1080.jpg?t=1798251125",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 9,
+          "caption": "The order board",
+          "alt": "The contracts screen shows jobs, quantities and pay",
+          "websiteCopies": [
+            "../screenshots/floatline-10-480w.webp",
+            "../screenshots/floatline-10-960w.webp",
+            "../screenshots/floatline-10-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/floatline-11.jpg",
+          "sha256": "f16751c2d57f5fdf8a5ea95767b72c72c5771383f6783b88ac7dcc2551616d17",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/4ece62d3a407a927911e20e4d313ec355fab4e1d/ss_4ece62d3a407a927911e20e4d313ec355fab4e1d.1920x1080.jpg?t=1798251125",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 10,
+          "caption": "Across the workshop",
+          "alt": "A crew at work between rows of glass machinery",
+          "websiteCopies": [
+            "../screenshots/floatline-11-480w.webp",
+            "../screenshots/floatline-11-960w.webp",
+            "../screenshots/floatline-11-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/floatline-12.jpg",
+          "sha256": "69a0d68ede3edd45d5dc32099bd1414cefebe400081e83e44870e7deabed4dda",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/64a20cf24d3abc98bbea912ad7bc876e951fc58f/ss_64a20cf24d3abc98bbea912ad7bc876e951fc58f.1920x1080.jpg?t=1798251125",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 11,
+          "caption": "Loading the van",
+          "alt": "Workers load a sheet onto a white delivery van",
+          "websiteCopies": [
+            "../screenshots/floatline-12-480w.webp",
+            "../screenshots/floatline-12-960w.webp",
+            "../screenshots/floatline-12-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/floatline-13.jpg",
+          "sha256": "99b9af5f52928a9191aa84ba604be2f070917f3eec05c58d76997dfdef0a18a3",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/3f24d3f864d251988bee6339d30b0565ca3e875e/ss_3f24d3f864d251988bee6339d30b0565ca3e875e.1920x1080.jpg?t=1798251125",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 12,
+          "caption": "Construction in town",
+          "alt": "A crane above a building with a partially glazed facade",
+          "websiteCopies": [
+            "../screenshots/floatline-13-480w.webp",
+            "../screenshots/floatline-13-960w.webp",
+            "../screenshots/floatline-13-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/floatline-14.jpg",
+          "sha256": "598f9b00d47f4f2f08f04fb1e1e664c58ef01b08ff0e5acf47c4dabe041fc0b3",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/237aafe9fa4b440de236bb3f90d8ba6b7cff02b0/ss_237aafe9fa4b440de236bb3f90d8ba6b7cff02b0.1920x1080.jpg?t=1798251125",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 13,
+          "caption": "The glass artist",
+          "alt": "Colored glass sculptures outside the artist’s workshop",
+          "websiteCopies": [
+            "../screenshots/floatline-14-480w.webp",
+            "../screenshots/floatline-14-960w.webp",
+            "../screenshots/floatline-14-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/floatline-15.jpg",
+          "sha256": "920277943a4b16f03fdd67acbf1937d803d925315dcf00bab9bf29345d273698",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/43f66e44d79d8832600b42efbcefe708667ffba6/ss_43f66e44d79d8832600b42efbcefe708667ffba6.1920x1080.jpg?t=1798251125",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 14,
+          "caption": "The showroom",
+          "alt": "Display tables and glass samples outside the showroom",
+          "websiteCopies": [
+            "../screenshots/floatline-15-480w.webp",
+            "../screenshots/floatline-15-960w.webp",
+            "../screenshots/floatline-15-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/floatline-16.jpg",
+          "sha256": "6a08d606b7b97af5a70cc76b1949411747521c0cdba571331ae2ef35fed751eb",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/d7537e26abb0e92a1e739d12b37593e390648057/ss_d7537e26abb0e92a1e739d12b37593e390648057.1920x1080.jpg?t=1798251125",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 15,
+          "caption": "Late afternoon",
+          "alt": "Warm light across the factory and its delivery bay",
+          "websiteCopies": [
+            "../screenshots/floatline-16-480w.webp",
+            "../screenshots/floatline-16-960w.webp",
+            "../screenshots/floatline-16-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/floatline-17.jpg",
+          "sha256": "33050dd98ffe4f91cb1735fe7a6f4f7f0a16c109a925d9a2f66ace715bdb2bb1",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/b172e242f2c914ef826e5b3db3897d1ce8e79fae/ss_b172e242f2c914ef826e5b3db3897d1ce8e79fae.1920x1080.jpg?t=1798251125",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 16,
+          "caption": "Working after dark",
+          "alt": "A truck on a wet road beside a lit workshop",
+          "websiteCopies": [
+            "../screenshots/floatline-17-480w.webp",
+            "../screenshots/floatline-17-960w.webp",
+            "../screenshots/floatline-17-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/floatline-18.jpg",
+          "sha256": "02ab0e763d765e0a76d6749e2263094766dc2f2cc71b07037de4a6eda1870c52",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/f7c7c22c1c964f8ca6dfeb180c1c0527fbf992ac/ss_f7c7c22c1c964f8ca6dfeb180c1c0527fbf992ac.1920x1080.jpg?t=1798251125",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 17,
+          "caption": "Catching the sun",
+          "alt": "Sunlight reflected by the completed glass facade",
+          "websiteCopies": [
+            "../screenshots/floatline-18-480w.webp",
+            "../screenshots/floatline-18-960w.webp",
+            "../screenshots/floatline-18-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/floatline-19.jpg",
+          "sha256": "63c50c28c64137a0ddf406d252413affda01705af77f525a79b8fb403d172106",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/80ca7b81c64a31776565e0ea8c36399a665c832e/ss_80ca7b81c64a31776565e0ea8c36399a665c832e.1920x1080.jpg?t=1798251125",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 18,
+          "caption": "The skyline",
+          "alt": "Two glazed towers above the streets and mountains",
+          "websiteCopies": [
+            "../screenshots/floatline-19-480w.webp",
+            "../screenshots/floatline-19-960w.webp",
+            "../screenshots/floatline-19-1440w.webp"
+          ]
+        }
+      ],
+      "loops": [
+        {
+          "file": "../media/floatline-loop-01.mp4",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/extras/c1ef4bbbd93a144cabd98c9308b4f5af.mp4?t=1798251125",
+          "sha256": "51156782a2009f5461550311370a47dfe1987d1bb6912785100b259f36726c7c",
+          "sourceSha256": "080f2ee5aa308093ef71c5ca8dbbb40896fa330ec186a98435e78302c35619bb",
+          "poster": "../media/floatline-loop-01.webp",
+          "size": [
+            1170,
+            528
+          ],
+          "durationSeconds": 5.5
+        },
+        {
+          "file": "../media/floatline-loop-02.mp4",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/extras/283ce04490dfd8a07c5c927ea5401b38.mp4?t=1798251125",
+          "sha256": "52c8ae52b736be6aed3b1527cd1e85a5244a220be1d31288f7df18445d3ae766",
+          "sourceSha256": "df24fcddeba998a7d58f5208badd2025d5efc1e7a71f18e534d1b5553b066ed9",
+          "poster": "../media/floatline-loop-02.webp",
+          "size": [
+            1170,
+            528
+          ],
+          "durationSeconds": 5.267
+        },
+        {
+          "file": "../media/floatline-loop-03.mp4",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/extras/1430874973f0cde3da27ccea691ab692.mp4?t=1798251125",
+          "sha256": "3a9f04e712629020603de191c1a04930e7fefd9d68a1cefec9055b6ffd45c029",
+          "sourceSha256": "ec1238e25a9a17d42ac8593acc41033d0af355764f1f1827f038c9a2b2112e67",
+          "poster": "../media/floatline-loop-03.webp",
+          "size": [
+            1170,
+            658
+          ],
+          "durationSeconds": 5.1
+        },
+        {
+          "file": "../media/floatline-loop-04.mp4",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/extras/8ba4c9f7e8d6f5b2dea847a3ae2ccb8d.mp4?t=1798251125",
+          "sha256": "e20b9192e23949ba9f0262aef2353396dbf28bbc423f9f9143424c390a87c5a9",
+          "sourceSha256": "7e01689479b6445be528b6c3f00f5a07a8aecedf5b1f0a2d0b857f13b3c9bc77",
+          "poster": "../media/floatline-loop-04.webp",
+          "size": [
+            1170,
+            528
+          ],
+          "durationSeconds": 6.4
+        },
+        {
+          "file": "../media/floatline-loop-05.mp4",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/extras/82df58fe63b1658a7dc208ee8ac8ec2c.mp4?t=1798251125",
+          "sha256": "30e358810e3484a7e8b1788a233fa7a7372685208c786b3d9bd59a489019d87b",
+          "sourceSha256": "d347452c38e506336ae67b07bbbeb1b117d6e1c6049948e5d88b33975e68fbd0",
+          "poster": "../media/floatline-loop-05.webp",
+          "size": [
+            1170,
+            528
+          ],
+          "durationSeconds": 5.633
+        },
+        {
+          "file": "../media/floatline-loop-06.mp4",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5677540/extras/242d885f77cf1d4a1991d4dee1828ed9.mp4?t=1798251125",
+          "sha256": "6439d0d6c359220d1f9a94992b738e1699f905b5d41d989516fb28c46dfc49ce",
+          "sourceSha256": "fd6e525bcb268f173987986617da362cc698ecaef450a8b45380547fa9b4b649",
+          "poster": "../media/floatline-loop-06.webp",
+          "size": [
+            1170,
+            528
+          ],
+          "durationSeconds": 5.6
+        }
+      ],
+      "trailers": [
+        {
+          "file": "../media/glass-in-motion.mp4",
+          "name": "Glass in Motion",
+          "steamMovieId": 257518128,
+          "source": "https://video.akamai.steamstatic.com/store_trailers/5677540/445975815/6f0bcfb907522463751d4aca34cb61c840eb6491/1798078257/hls_264_master.m3u8?t=1798079224",
+          "sha256": "78c09682b5d86e73f8245a0fdba7239809dee6e515d2a3adbe1bc7684ae65127",
+          "durationSeconds": 41.733
+        },
+        {
+          "file": "../media/a-city-wakes-up.mp4",
+          "name": "A City Wakes Up",
+          "steamMovieId": 257518125,
+          "source": "https://video.akamai.steamstatic.com/store_trailers/5677540/1643244249/8101a6e372145be231e39b0cf7453d29e18985c4/1798078257/hls_264_master.m3u8?t=1798079225",
+          "sha256": "e1ef3c30b2c29845e728325dd1ef6d2163d56e39718ba0060236222b9f47d527",
+          "durationSeconds": 38.1
+        }
+      ],
+      "website": "https://ogostudiogames.com/",
+      "memoryMinimum": "8 GB",
+      "memoryRecommended": "16 GB"
+    },
+    "geoflag": {
+      "appId": 4628800,
+      "source": "https://store.steampowered.com/api/appdetails?appids=4628800&cc=us&l=english",
+      "contact": "geoflag@ogostudiogames.com",
+      "release": {
+        "coming_soon": false,
+        "date": "Jul 13, 2026"
+      },
+      "platforms": {
+        "windows": true,
+        "mac": false,
+        "linux": false
+      },
+      "languages": "English",
+      "features": [
+        "Single-player",
+        "Steam Achievements",
+        "Camera Comfort",
+        "Adjustable Difficulty",
+        "Mouse Only Option",
+        "Playable without Timed Input",
+        "Steam Cloud",
+        "Steam Leaderboards",
+        "Family Sharing"
+      ],
+      "screenshots": [
+        {
+          "file": "screenshots/geoflag-01.jpg",
+          "sha256": "3606bbc92144fab1be104e32e637683cb5962b8d1a30ae43acac2bba7b892470",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/f88ac2f5858bd10639194ff5dda5cdd3e6935990/ss_f88ac2f5858bd10639194ff5dda5cdd3e6935990.1920x1080.jpg?t=1797958463",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 0,
+          "caption": "The living world and main menu",
+          "alt": "GeoFlag main menu with Atlas, the living globe and game choices",
+          "websiteCopies": [
+            "../screenshots/geoflag-01-480w.webp",
+            "../screenshots/geoflag-01-960w.webp",
+            "../screenshots/geoflag-01-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/geoflag-02.jpg",
+          "sha256": "b20440121f98a7244d05b56ceb2fbb5692df4d5101320fe287b6224a4f10fdfa",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/641cf586268ad27dc575ce44fe97f1dddf6035f5/ss_641cf586268ad27dc575ce44fe97f1dddf6035f5.1920x1080.jpg?t=1797958463",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 1,
+          "caption": "Choose your explorer",
+          "alt": "GeoFlag explorer selection with Atlas and the player profile form",
+          "websiteCopies": [
+            "../screenshots/geoflag-02-480w.webp",
+            "../screenshots/geoflag-02-960w.webp",
+            "../screenshots/geoflag-02-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/geoflag-03.jpg",
+          "sha256": "127aef3d6795958d111db4bdf2967b6802b3aa5db6f1a42ede8799638c58ad07",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/d95865eec42e3dcd4fa3880967f5b5e24b1f82c3/ss_d95865eec42e3dcd4fa3880967f5b5e24b1f82c3.1920x1080.jpg?t=1797958463",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 2,
+          "caption": "Choose an expedition",
+          "alt": "GeoFlag expedition selector beside an aeroplane window",
+          "websiteCopies": [
+            "../screenshots/geoflag-03-480w.webp",
+            "../screenshots/geoflag-03-960w.webp",
+            "../screenshots/geoflag-03-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/geoflag-04.jpg",
+          "sha256": "efe594f4d55f71e04d6782fda5c6b31f04986a15de720bad9989d4ec70b03b01",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/5c6e57ce541c993e3761b7266e5c60a660cf5b39/ss_5c6e57ce541c993e3761b7266e5c60a660cf5b39.1920x1080.jpg?t=1797958463",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 3,
+          "caption": "Map Game on satellite Earth",
+          "alt": "GeoFlag Map Game with flags on a satellite map of the Americas",
+          "websiteCopies": [
+            "../screenshots/geoflag-04-480w.webp",
+            "../screenshots/geoflag-04-960w.webp",
+            "../screenshots/geoflag-04-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/geoflag-05.jpg",
+          "sha256": "432b9ab88d1b67b4938d210ae5ac3e5e2abbfba5cecbe1871e909f64dd6ffb1e",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/688d74f333f85c43ab87cecaccbf5ab8219cbb2d/ss_688d74f333f85c43ab87cecaccbf5ab8219cbb2d.1920x1080.jpg?t=1797958463",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 4,
+          "caption": "Map Game in the classic style",
+          "alt": "GeoFlag Map Game displaying the Americas in the classic style",
+          "websiteCopies": [
+            "../screenshots/geoflag-05-480w.webp",
+            "../screenshots/geoflag-05-960w.webp",
+            "../screenshots/geoflag-05-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/geoflag-06.jpg",
+          "sha256": "ac8de03a18d7f0db6b566949d8e587773df9dab5abe2418b04ad872b4b0dca14",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/e5f740919bb3da8f80f217dbefc05d58754baed9/ss_e5f740919bb3da8f80f217dbefc05d58754baed9.1920x1080.jpg?t=1797958463",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 5,
+          "caption": "Border Run and your route globe",
+          "alt": "GeoFlag Border Run result with connected routes on a glowing globe",
+          "websiteCopies": [
+            "../screenshots/geoflag-06-480w.webp",
+            "../screenshots/geoflag-06-960w.webp",
+            "../screenshots/geoflag-06-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/geoflag-07.jpg",
+          "sha256": "f18b5d7e66276d39fec6f8a5f95f8feddabfb6263b272ea4b0a930f9df7c5a64",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/9bb3686d61fc974c1b70a587ff719a18cc5aae71/ss_9bb3686d61fc974c1b70a587ff719a18cc5aae71.1920x1080.jpg?t=1797958463",
+          "size": [
+            1920,
+            1079
+          ],
+          "id": 6,
+          "caption": "World Quiz, one discovery at a time",
+          "alt": "GeoFlag World Quiz introduction with Atlas and a globe",
+          "websiteCopies": [
+            "../screenshots/geoflag-07-480w.webp",
+            "../screenshots/geoflag-07-960w.webp",
+            "../screenshots/geoflag-07-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/geoflag-08.jpg",
+          "sha256": "87901647d5e0cbc3c9a34f878d75f83478b966f0e180d8f38b4574655f745a14",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/18a6cc065ae94b1e250ad685b9515cea2a583064/ss_18a6cc065ae94b1e250ad685b9515cea2a583064.1920x1080.jpg?t=1797958463",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 7,
+          "caption": "Study a country on the globe",
+          "alt": "GeoFlag Study showing Solomon Islands country information",
+          "websiteCopies": [
+            "../screenshots/geoflag-08-480w.webp",
+            "../screenshots/geoflag-08-960w.webp",
+            "../screenshots/geoflag-08-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/geoflag-09.jpg",
+          "sha256": "8419232d61625aa7a0b93032d03230b119f14e606ab47ea568b205f03e8c1b3f",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/f79e761714c06379efb3e4d44bc6e7029dfdb080/ss_f79e761714c06379efb3e4d44bc6e7029dfdb080.1920x1080.jpg?t=1797958463",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 8,
+          "caption": "Endless Expedition",
+          "alt": "GeoFlag Endless Expedition showing an Iceland flag question",
+          "websiteCopies": [
+            "../screenshots/geoflag-09-480w.webp",
+            "../screenshots/geoflag-09-960w.webp",
+            "../screenshots/geoflag-09-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/geoflag-10.jpg",
+          "sha256": "01fecbf5ffa9dfd1489b5c136e606661e76085af1726479e33f6a1e9ebd9564a",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/c09d1326ec4ee79fd81300ab9b66d75b5259ad43/ss_c09d1326ec4ee79fd81300ab9b66d75b5259ad43.1920x1080.jpg?t=1797958463",
+          "size": [
+            1920,
+            1079
+          ],
+          "id": 9,
+          "caption": "Geo Cards: Pair Up",
+          "alt": "GeoFlag Pair Up with flags and country names in columns",
+          "websiteCopies": [
+            "../screenshots/geoflag-10-480w.webp",
+            "../screenshots/geoflag-10-960w.webp",
+            "../screenshots/geoflag-10-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/geoflag-11.jpg",
+          "sha256": "e07191c2f18b39fba539b036493d0daa25cbab6f7d9c77ef99fb373050346938",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/50ac09d289717824ee06e605b40945e51d4adfe0/ss_50ac09d289717824ee06e605b40945e51d4adfe0.1920x1080.jpg?t=1797958463",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 10,
+          "caption": "Geo Cards: Memory",
+          "alt": "GeoFlag Memory with a grid of flag cards",
+          "websiteCopies": [
+            "../screenshots/geoflag-11-480w.webp",
+            "../screenshots/geoflag-11-960w.webp",
+            "../screenshots/geoflag-11-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/geoflag-12.jpg",
+          "sha256": "fa1d2686327a536d9b9bd511d83572e2f6f533a3678f2163234fcbccd6e2da9b",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/d0a1cda62fa409259c5cf617a2c8f5e60207ca9e/ss_d0a1cda62fa409259c5cf617a2c8f5e60207ca9e.1920x1080.jpg?t=1797958463",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 11,
+          "caption": "Personalise your world",
+          "alt": "GeoFlag shop with unlockable decorations and effects",
+          "websiteCopies": [
+            "../screenshots/geoflag-12-480w.webp",
+            "../screenshots/geoflag-12-960w.webp",
+            "../screenshots/geoflag-12-1440w.webp"
+          ]
+        },
+        {
+          "file": "screenshots/geoflag-13.jpg",
+          "sha256": "c98121d5dd2b79391855de926aefb834c83af9d74d343dfff8941eeca12ad9e4",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/bf41a4385beeffd7aa555c764af6b102b477e1f7/ss_bf41a4385beeffd7aa555c764af6b102b477e1f7.1920x1080.jpg?t=1797958463",
+          "size": [
+            1920,
+            1080
+          ],
+          "id": 12,
+          "caption": "Your achievement souvenir room",
+          "alt": "GeoFlag souvenir room with achievement magnets on a fridge",
+          "websiteCopies": [
+            "../screenshots/geoflag-13-480w.webp",
+            "../screenshots/geoflag-13-960w.webp",
+            "../screenshots/geoflag-13-1440w.webp"
+          ]
+        }
+      ],
+      "loops": [
+        {
+          "file": "../media/geoflag-loop-01.mp4",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/extras/cbab43c6382e688f1b63c4d6ac7d0304.mp4?t=1797958463",
+          "sha256": "9aaed8e2894d2862cfb6c74d64349727ec141a6d8136f2dcda26dcabe1715bdf",
+          "sourceSha256": "3069e6f7aa96eaa03c80aecda39d38aabfda4fde46327f5b5b1c586fd5ca75c9",
+          "poster": "../media/geoflag-loop-01.webp",
+          "size": [
+            720,
+            188
+          ],
+          "durationSeconds": 12.0
+        },
+        {
+          "file": "../media/geoflag-loop-02.mp4",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/extras/f47cbb0ce6e5e067ffef51f014da4686.mp4?t=1797958463",
+          "sha256": "23ca71a6f9e5bbb59af32d108ed1857193eb472a74fa0e9912295221d957ba00",
+          "sourceSha256": "0767639ac0d98e781f8711c2b9a6125f45a7b1b831a483b0e2b81eb6748887f4",
+          "poster": "../media/geoflag-loop-02.webp",
+          "size": [
+            800,
+            450
+          ],
+          "durationSeconds": 8.8
+        },
+        {
+          "file": "../media/geoflag-loop-03.mp4",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/extras/6eb5e005478ba31857c6cb3a93e5409d.mp4?t=1797958463",
+          "sha256": "fa9d08a5e73bc43ed7d30e40b64b73977f5c5f48070cc679617a890b5cc1e739",
+          "sourceSha256": "d152c4137e7cbe517aa5fed7e0dd67248fae66302d109dafddfecf7d61a8b857",
+          "poster": "../media/geoflag-loop-03.webp",
+          "size": [
+            800,
+            450
+          ],
+          "durationSeconds": 12.267
+        },
+        {
+          "file": "../media/geoflag-loop-04.mp4",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/extras/0c9c19f41b5cbd05ae075e2093cef24e.mp4?t=1797958463",
+          "sha256": "c731a8caec1598dfd6cd7c796c3bd8be4d32cf54394931f2c6b2025f9b202ac2",
+          "sourceSha256": "72ad8f699d2a5946c8a67c07f6384876548789d88aa23bf601c7bcae70ec6b8f",
+          "poster": "../media/geoflag-loop-04.webp",
+          "size": [
+            800,
+            450
+          ],
+          "durationSeconds": 10.0
+        },
+        {
+          "file": "../media/geoflag-loop-05.mp4",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/extras/d05ada8e01f1fd82a19c77ca10fc442f.mp4?t=1797958463",
+          "sha256": "80a132916f066e79a6b263632d68ed4a2d77c8f70407c48003516a2f49f1ecef",
+          "sourceSha256": "b554bb631918f091f7d2b6a723179b2f522c8b28f168268489907d9a99dc0242",
+          "poster": "../media/geoflag-loop-05.webp",
+          "size": [
+            800,
+            450
+          ],
+          "durationSeconds": 10.0
+        },
+        {
+          "file": "../media/geoflag-loop-06.mp4",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/extras/751b987c5dd660d9c7c5e8403b706d8c.mp4?t=1797958463",
+          "sha256": "29751006bca9a23e9ae35250bb9608a23f21f32b4b84ac6d486a0a294fa6247f",
+          "sourceSha256": "1c3ad4db2ad8a311a92a31f445298bb74f895e9aff77c2ec1e43a2672efaa490",
+          "poster": "../media/geoflag-loop-06.webp",
+          "size": [
+            800,
+            450
+          ],
+          "durationSeconds": 10.0
+        },
+        {
+          "file": "../media/geoflag-loop-07.mp4",
+          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/extras/8f4374dcb18e8e2f2c7928f509a40300.mp4?t=1797958463",
+          "sha256": "b16f1d32652b874d51195170bc6cc960b3cb6de9e00920ac572d3da737b10b25",
+          "sourceSha256": "b58b5448fdc48c07837a1bcc8cc4bcc6a885945fe6d1f3f1b3c0e4aacc4dacc2",
+          "poster": "../media/geoflag-loop-07.webp",
+          "size": [
+            800,
+            450
+          ],
+          "durationSeconds": 10.0
+        }
+      ],
+      "trailers": [
+        {
+          "file": "../media/geoflag-trailer.mp4",
+          "name": "Trailer",
+          "steamMovieId": 257360728,
+          "source": "https://video.akamai.steamstatic.com/store_trailers/4628800/1004727811/5e3c42d2adeba74ddc3d86eb68233a786d2d9b5d/1791322771/hls_264_master.m3u8?t=1791549957",
+          "sha256": "215cb41ca427ab80adc26e385de89ee08456abe1e79a08d9285b7bbdf7d7c081",
+          "durationSeconds": 79.721
+        },
+        {
+          "file": "../media/geoflag-supporting-trailer.mp4",
+          "name": "Trailer 2",
+          "steamMovieId": 257449414,
+          "source": "https://video.akamai.steamstatic.com/store_trailers/4628800/1300587226/2dfb131a5aea99e87514244ab6fc2f928d1f0403/1791324090/hls_264_master.m3u8?t=1791549959",
+          "sha256": "38c7a3ac0a1dab570cd5cfe7147ecaa56795119d0df3624d0ad020426f3fcc59",
+          "durationSeconds": 42.421
+        }
+      ],
+      "developmentPreviews": [
+        {
+          "title": "From orbit to Segovia",
+          "source": "https://clan.akamai.steamstatic.com/images/46092361/51f337bdec20c24e154078fab0cbc42886bfcddd.gif",
+          "file": "../media/geoflag-segovia.mp4",
+          "poster": "../media/geoflag-segovia.webp",
+          "sha256": "0056c234929b68ef647b0c281eb21f5fc8dd453aef58cef4bd76f0ae5d097f78",
+          "sourceSha256": "8e85349ff374f5143298f35a527618f6d5b22d24b003d21e95f43fbf465ee535",
+          "durationSeconds": 8.333,
+          "size": [
+            576,
+            324
+          ]
+        },
+        {
+          "title": "Which lake goes deeper",
+          "source": "https://clan.akamai.steamstatic.com/images/46092361/a80b6457295ab93c578bcf05b0ffbd3fc437c5b7.gif",
+          "file": "../media/geoflag-italy.mp4",
+          "poster": "../media/geoflag-italy.webp",
+          "sha256": "ab67ee4e2d6e4a7059f579a329304b4578e5865db157069d43737fa05e954b4a",
+          "sourceSha256": "d0537772d49dbd1112bd057850f84828030018fa6beb6527f8024dee1e7c7e58",
+          "durationSeconds": 5.7,
+          "size": [
+            800,
+            450
+          ]
+        },
+        {
+          "title": "Flags to orbit",
+          "source": "https://clan.akamai.steamstatic.com/images/46092361/9aea6a9e9bce49f30e497e407ca78fee7b48ee05.gif",
+          "file": "../media/geoflag-europe.mp4",
+          "poster": "../media/geoflag-europe.webp",
+          "sha256": "7688f37ca837c29556f07880176e852b9a52b72da7581cedf3bb8218b28f434f",
+          "sourceSha256": "9485976cfe18d5e38be33a19dafee8f9aca993d4627760ac523399bf05427c77",
+          "durationSeconds": 6.133,
+          "size": [
+            608,
+            342
+          ]
+        }
+      ],
+      "steamNews": "https://store.steampowered.com/news/app/4628800/view/683019904491718365",
+      "website": "https://ogostudiogames.com/",
+      "memoryMinimum": "4 GB",
+      "demoAppId": 4675110
+    }
+  }
+}
