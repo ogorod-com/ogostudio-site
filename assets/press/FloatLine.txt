@@ -1,0 +1,15 @@
+FloatLine
+
+FloatLine is a real-time factory management game about running a glass business. Choose contracts, hire a crew and plan the path of each pane through your workshop. Look across town to see what your deliveries helped build.
+
+Studio  Ogo Studio
+Status  In development · May 2027 planned
+Genre  Factory management, simulation
+Platform  Windows · Single-player
+Languages  English, German, Russian, Simplified Chinese
+Press  info@ogostudiogames.com
+Support  floatline@ogostudiogames.com
+Website  https://ogostudiogames.com/floatline.html
+Steam  https://store.steampowered.com/app/5677540/
+YouTube  https://www.youtube.com/@Floatline_game
+Media and attribution  https://ogostudiogames.com/press.html#floatline

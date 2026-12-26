@@ -1,0 +1,15 @@
+GeoFlag
+
+GeoFlag is a geography game for curious players. Place flags, study a globe at your own pace, find routes across borders and try the same daily challenge as players around the world. Explore all 193 UN member countries and the US states.
+
+Studio  Ogo Studio
+Status  Released July 13, 2026 · Free demo
+Genre  Geography, exploration, quiz
+Platform  Windows · Single-player
+Languages  English
+Press  info@ogostudiogames.com
+Support  geoflag@ogostudiogames.com
+Website  https://ogostudiogames.com/geoflag.html
+Steam  https://store.steampowered.com/app/4628800/
+YouTube  https://www.youtube.com/@geoflaggame
+Media and attribution  https://ogostudiogames.com/press.html#geoflag
