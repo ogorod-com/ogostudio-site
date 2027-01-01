@@ -1,6 +1,6 @@
 {
   "checked": "2026-12-26",
-  "note": "US English public Steam media inventory. Original JPEGs plus responsive web copies. Silent store loops transcoded from the listed MP4s to H.264 for browsers. FloatLine uses the local 1080p trailer masters and GeoFlag the prior Steam remuxes. Movie IDs, order and running times checked against the live playlists.",
+  "note": "US English media inventory. Original responsive web and press copies; GeoFlag January 1 gallery uses the studio-approved native captures and trailer delivery masters; FloatLine sources retain their December 26 Steam verification. Silent store loops transcoded from the listed MP4s to H.264 for browsers.",
   "games": {
     "floatline": {
       "appId": 5677540,
@@ -469,15 +469,16 @@
       "screenshots": [
         {
           "file": "screenshots/geoflag-01.jpg",
-          "sha256": "3606bbc92144fab1be104e32e637683cb5962b8d1a30ae43acac2bba7b892470",
-          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/f88ac2f5858bd10639194ff5dda5cdd3e6935990/ss_f88ac2f5858bd10639194ff5dda5cdd3e6935990.1920x1080.jpg?t=1797958463",
+          "sha256": "15ee869a50ddf90bc5b3c25df7acdabd7d6b8f5e417fa3f046abc92cb54b507e",
+          "source": "Approved studio capture, 01-main-menu.png",
+          "sourceSha256": "8ba2b82d2289a0ace3bbcc3193a92c21a447d1dfb98dc711b45c7fc476c1fe13",
           "size": [
             1920,
             1080
           ],
           "id": 0,
           "caption": "The living world and main menu",
-          "alt": "GeoFlag main menu with Atlas, the living globe and game choices",
+          "alt": "Atlas, the living globe and game choices on the GeoFlag main menu",
           "websiteCopies": [
             "../screenshots/geoflag-01-480w.webp",
             "../screenshots/geoflag-01-960w.webp",
@@ -486,15 +487,16 @@
         },
         {
           "file": "screenshots/geoflag-02.jpg",
-          "sha256": "b20440121f98a7244d05b56ceb2fbb5692df4d5101320fe287b6224a4f10fdfa",
-          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/641cf586268ad27dc575ce44fe97f1dddf6035f5/ss_641cf586268ad27dc575ce44fe97f1dddf6035f5.1920x1080.jpg?t=1797958463",
+          "sha256": "9c5cf2255f10fc965fb3345b0453986d379b10ccb81d38287511916c3e926fe4",
+          "source": "Approved studio capture, 21-home-settled.png",
+          "sourceSha256": "6f69d702c51c1838f30640374e9c6599ed5ae21894342d0ea49f651532be85ce",
           "size": [
             1920,
             1080
           ],
           "id": 1,
-          "caption": "Choose your explorer",
-          "alt": "GeoFlag explorer selection with Atlas and the player profile form",
+          "caption": "Your achievement souvenir room",
+          "alt": "The GeoFlag home with earned souvenirs",
           "websiteCopies": [
             "../screenshots/geoflag-02-480w.webp",
             "../screenshots/geoflag-02-960w.webp",
@@ -503,15 +505,16 @@
         },
         {
           "file": "screenshots/geoflag-03.jpg",
-          "sha256": "127aef3d6795958d111db4bdf2967b6802b3aa5db6f1a42ede8799638c58ad07",
-          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/d95865eec42e3dcd4fa3880967f5b5e24b1f82c3/ss_d95865eec42e3dcd4fa3880967f5b5e24b1f82c3.1920x1080.jpg?t=1797958463",
+          "sha256": "5a14cc20b3a42a4e3eb3fdd1b0f68799cf49e44fa50ebc49b21202c54aae5d87",
+          "source": "Approved studio capture, 22-shop-card-backs.png",
+          "sourceSha256": "e8fb92ccd1ac5d3a61589c1265f0aa6356dfc91ed67641de67a2299444eda11f",
           "size": [
             1920,
             1080
           ],
           "id": 2,
-          "caption": "Choose an expedition",
-          "alt": "GeoFlag expedition selector beside an aeroplane window",
+          "caption": "Personalise your card backs",
+          "alt": "The GeoFlag shop showing card back designs",
           "websiteCopies": [
             "../screenshots/geoflag-03-480w.webp",
             "../screenshots/geoflag-03-960w.webp",
@@ -520,15 +523,16 @@
         },
         {
           "file": "screenshots/geoflag-04.jpg",
-          "sha256": "efe594f4d55f71e04d6782fda5c6b31f04986a15de720bad9989d4ec70b03b01",
-          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/5c6e57ce541c993e3761b7266e5c60a660cf5b39/ss_5c6e57ce541c993e3761b7266e5c60a660cf5b39.1920x1080.jpg?t=1797958463",
+          "sha256": "e969fb1a0942ec9eeaf7738575ea6aa320b82b8068e928b8abbeb88eb5b76201",
+          "source": "Approved studio capture, 02-memory-preview.png",
+          "sourceSha256": "ce28e2786b6bd66b9488aa16be652b78037e6846c1af7338878f3f85582834b2",
           "size": [
             1920,
             1080
           ],
           "id": 3,
-          "caption": "Map Game on satellite Earth",
-          "alt": "GeoFlag Map Game with flags on a satellite map of the Americas",
+          "caption": "Geo Cards: Memory",
+          "alt": "GeoFlag Memory with a grid of flag cards",
           "websiteCopies": [
             "../screenshots/geoflag-04-480w.webp",
             "../screenshots/geoflag-04-960w.webp",
@@ -537,15 +541,16 @@
         },
         {
           "file": "screenshots/geoflag-05.jpg",
-          "sha256": "432b9ab88d1b67b4938d210ae5ac3e5e2abbfba5cecbe1871e909f64dd6ffb1e",
-          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/688d74f333f85c43ab87cecaccbf5ab8219cbb2d/ss_688d74f333f85c43ab87cecaccbf5ab8219cbb2d.1920x1080.jpg?t=1797958463",
+          "sha256": "cbdb7c598825e127c8596cebd3b96dee6bdc2fb0f6ee4e062ce5c73b066c8586",
+          "source": "Approved studio capture, 24-pair-up-clean.png",
+          "sourceSha256": "a3e29f89e3a72d070184176218900b4515a86749ba6d0556f2da0e0076fd53f5",
           "size": [
             1920,
             1080
           ],
           "id": 4,
-          "caption": "Map Game in the classic style",
-          "alt": "GeoFlag Map Game displaying the Americas in the classic style",
+          "caption": "Geo Cards: Pair Up",
+          "alt": "GeoFlag Pair Up with flags and country names",
           "websiteCopies": [
             "../screenshots/geoflag-05-480w.webp",
             "../screenshots/geoflag-05-960w.webp",
@@ -554,15 +559,16 @@
         },
         {
           "file": "screenshots/geoflag-06.jpg",
-          "sha256": "ac8de03a18d7f0db6b566949d8e587773df9dab5abe2418b04ad872b4b0dca14",
-          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/e5f740919bb3da8f80f217dbefc05d58754baed9/ss_e5f740919bb3da8f80f217dbefc05d58754baed9.1920x1080.jpg?t=1797958463",
+          "sha256": "0eaf0c5abccbe6959f80ff0fa8789ba042d4eb21c6feeb956c5fa45568dfc462",
+          "source": "Approved studio capture, 27-speed-clean-a.png",
+          "sourceSha256": "602150b6e3dfb5911e1f93a7dcf53a9202ac33fbb682af6bc27237cf4b33f1d1",
           "size": [
             1920,
             1080
           ],
           "id": 5,
-          "caption": "Border Run and your route globe",
-          "alt": "GeoFlag Border Run result with connected routes on a glowing globe",
+          "caption": "Geo Cards: Speed Match",
+          "alt": "GeoFlag Speed Match flag card challenge",
           "websiteCopies": [
             "../screenshots/geoflag-06-480w.webp",
             "../screenshots/geoflag-06-960w.webp",
@@ -571,15 +577,16 @@
         },
         {
           "file": "screenshots/geoflag-07.jpg",
-          "sha256": "f18b5d7e66276d39fec6f8a5f95f8feddabfb6263b272ea4b0a930f9df7c5a64",
-          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/9bb3686d61fc974c1b70a587ff719a18cc5aae71/ss_9bb3686d61fc974c1b70a587ff719a18cc5aae71.1920x1080.jpg?t=1797958463",
+          "sha256": "6c2f14d8bac6b91155eb2d074dc92f0877edda25e1783a3303805ba6f39336e4",
+          "source": "Approved studio capture, 26-result-final-a.png",
+          "sourceSha256": "b4c8cab672dbf766c84a82ae9cd36e73207076b930e4f639e2ae25df8b83c6df",
           "size": [
             1920,
-            1079
+            1080
           ],
           "id": 6,
-          "caption": "World Quiz, one discovery at a time",
-          "alt": "GeoFlag World Quiz introduction with Atlas and a globe",
+          "caption": "A three-star finish",
+          "alt": "GeoFlag result screen with 100 percent and three stars",
           "websiteCopies": [
             "../screenshots/geoflag-07-480w.webp",
             "../screenshots/geoflag-07-960w.webp",
@@ -588,15 +595,16 @@
         },
         {
           "file": "screenshots/geoflag-08.jpg",
-          "sha256": "87901647d5e0cbc3c9a34f878d75f83478b966f0e180d8f38b4574655f745a14",
-          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/18a6cc065ae94b1e250ad685b9515cea2a583064/ss_18a6cc065ae94b1e250ad685b9515cea2a583064.1920x1080.jpg?t=1797958463",
+          "sha256": "ab5316a94ff3d4edef9104fe465bf757abed85172e89bfa97ac31aeb000d2fab",
+          "source": "Approved studio capture, 03-correct-match-bg.png",
+          "sourceSha256": "b6b4c713308968e827a56af893bbed72c7954c43546296f6ab45bda0314d7172",
           "size": [
             1920,
             1080
           ],
           "id": 7,
-          "caption": "Study a country on the globe",
-          "alt": "GeoFlag Study showing Solomon Islands country information",
+          "caption": "Map Game: Discover Europe",
+          "alt": "A successful European flag match and a Rila discovery",
           "websiteCopies": [
             "../screenshots/geoflag-08-480w.webp",
             "../screenshots/geoflag-08-960w.webp",
@@ -605,15 +613,16 @@
         },
         {
           "file": "screenshots/geoflag-09.jpg",
-          "sha256": "8419232d61625aa7a0b93032d03230b119f14e606ab47ea568b205f03e8c1b3f",
-          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/f79e761714c06379efb3e4d44bc6e7029dfdb080/ss_f79e761714c06379efb3e4d44bc6e7029dfdb080.1920x1080.jpg?t=1797958463",
+          "sha256": "0aee1675fb2219c70e89b981b7f00a136baf824ecfc71971fb8b7d4481b4a3a2",
+          "source": "Approved studio capture, 09-colosseum-underfloor.png",
+          "sourceSha256": "d8543a3c86aa49b55a544b75fff27854057c243cee0e63df2bfcc5bfa29693c6",
           "size": [
             1920,
             1080
           ],
           "id": 8,
-          "caption": "Endless Expedition",
-          "alt": "GeoFlag Endless Expedition showing an Iceland flag question",
+          "caption": "What lies beneath the Colosseum",
+          "alt": "An interactive cutaway of the Colosseum",
           "websiteCopies": [
             "../screenshots/geoflag-09-480w.webp",
             "../screenshots/geoflag-09-960w.webp",
@@ -622,15 +631,16 @@
         },
         {
           "file": "screenshots/geoflag-10.jpg",
-          "sha256": "01fecbf5ffa9dfd1489b5c136e606661e76085af1726479e33f6a1e9ebd9564a",
-          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/c09d1326ec4ee79fd81300ab9b66d75b5259ad43/ss_c09d1326ec4ee79fd81300ab9b66d75b5259ad43.1920x1080.jpg?t=1797958463",
+          "sha256": "9c182d0acd58241f43be2e2ca2b78b4afb0867ad32c086981571dc838aac393c",
+          "source": "Approved studio capture, 10-italian-lakes.png",
+          "sourceSha256": "87bb1af9a165ab2f4186087f21271ba608fe8cc08c5b278b9ccd5a7959414fed",
           "size": [
             1920,
-            1079
+            1080
           ],
           "id": 9,
-          "caption": "Geo Cards: Pair Up",
-          "alt": "GeoFlag Pair Up with flags and country names in columns",
+          "caption": "Which Italian lake goes deeper?",
+          "alt": "Interactive depth comparison of Italian lakes",
           "websiteCopies": [
             "../screenshots/geoflag-10-480w.webp",
             "../screenshots/geoflag-10-960w.webp",
@@ -639,15 +649,16 @@
         },
         {
           "file": "screenshots/geoflag-11.jpg",
-          "sha256": "e07191c2f18b39fba539b036493d0daa25cbab6f7d9c77ef99fb373050346938",
-          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/50ac09d289717824ee06e605b40945e51d4adfe0/ss_50ac09d289717824ee06e605b40945e51d4adfe0.1920x1080.jpg?t=1797958463",
+          "sha256": "5f91db936c4c12deddff223eff796a36a62f542b1b8446ecc248ab30c7c4b8ff",
+          "source": "Approved studio capture, 25-evergreen-study-landmark-character.png",
+          "sourceSha256": "76e51af4c325db9fc6f2b05afb826aa0a588e7283ef823c5956ee310545e27d4",
           "size": [
             1920,
             1080
           ],
           "id": 10,
-          "caption": "Geo Cards: Memory",
-          "alt": "GeoFlag Memory with a grid of flag cards",
+          "caption": "Study the world with Atlas",
+          "alt": "Atlas and a Slovak castle in Study Globe",
           "websiteCopies": [
             "../screenshots/geoflag-11-480w.webp",
             "../screenshots/geoflag-11-960w.webp",
@@ -656,15 +667,16 @@
         },
         {
           "file": "screenshots/geoflag-12.jpg",
-          "sha256": "fa1d2686327a536d9b9bd511d83572e2f6f533a3678f2163234fcbccd6e2da9b",
-          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/d0a1cda62fa409259c5cf617a2c8f5e60207ca9e/ss_d0a1cda62fa409259c5cf617a2c8f5e60207ca9e.1920x1080.jpg?t=1797958463",
+          "sha256": "8aa0e14dadd17b06065f5cf1f902d2a2b3fea1c6ef889f92eb2a9fabdf6a8709",
+          "source": "Approved studio capture, 21-evergreen-world-quiz-0.png",
+          "sourceSha256": "e23ff00f92c2f93c74adb8bf41ab53f8eaf718b6b6c1fc5ad9e1954d8c0e1c93",
           "size": [
             1920,
             1080
           ],
           "id": 11,
-          "caption": "Personalise your world",
-          "alt": "GeoFlag shop with unlockable decorations and effects",
+          "caption": "World Quiz",
+          "alt": "A live question in GeoFlag World Quiz",
           "websiteCopies": [
             "../screenshots/geoflag-12-480w.webp",
             "../screenshots/geoflag-12-960w.webp",
@@ -673,15 +685,16 @@
         },
         {
           "file": "screenshots/geoflag-13.jpg",
-          "sha256": "c98121d5dd2b79391855de926aefb834c83af9d74d343dfff8941eeca12ad9e4",
-          "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4628800/bf41a4385beeffd7aa555c764af6b102b477e1f7/ss_bf41a4385beeffd7aa555c764af6b102b477e1f7.1920x1080.jpg?t=1797958463",
+          "sha256": "fe2ad7fc29fcac758b68d2e1d2ea21620b5f038033d3c7562dc8fb314717cfb6",
+          "source": "Approved studio capture, 23-evergreen-border-step-2.png",
+          "sourceSha256": "0a2cb48370f3e74b2ea4bdc840969d5ff2ca7642d86e4990019aad250b104b4c",
           "size": [
             1920,
             1080
           ],
           "id": 12,
-          "caption": "Your achievement souvenir room",
-          "alt": "GeoFlag souvenir room with achievement magnets on a fridge",
+          "caption": "Find your way across borders",
+          "alt": "A successful step in GeoFlag Border Run",
           "websiteCopies": [
             "../screenshots/geoflag-13-480w.webp",
             "../screenshots/geoflag-13-960w.webp",
@@ -778,19 +791,19 @@
       "trailers": [
         {
           "file": "../media/geoflag-trailer.mp4",
-          "name": "Trailer",
-          "steamMovieId": 257360728,
-          "source": "https://video.akamai.steamstatic.com/store_trailers/4628800/1004727811/5e3c42d2adeba74ddc3d86eb68233a786d2d9b5d/1791322771/hls_264_master.m3u8?t=1791549957",
-          "sha256": "215cb41ca427ab80adc26e385de89ee08456abe1e79a08d9285b7bbdf7d7c081",
-          "durationSeconds": 79.721
+          "name": "Gameplay",
+          "steamMovieId": null,
+          "source": "Approved studio delivery master, Gameplay.mp4",
+          "sha256": "8c6f5a0f1fd794551ea8123070f9346c5a012422dbb2453bce8c9dd9f5fc0888",
+          "durationSeconds": 79.7
         },
         {
           "file": "../media/geoflag-supporting-trailer.mp4",
-          "name": "Trailer 2",
-          "steamMovieId": 257449414,
-          "source": "https://video.akamai.steamstatic.com/store_trailers/4628800/1300587226/2dfb131a5aea99e87514244ab6fc2f928d1f0403/1791324090/hls_264_master.m3u8?t=1791549959",
-          "sha256": "38c7a3ac0a1dab570cd5cfe7147ecaa56795119d0df3624d0ad020426f3fcc59",
-          "durationSeconds": 42.421
+          "name": "Cinematic",
+          "steamMovieId": null,
+          "source": "Approved studio delivery master, Cinematic.mp4",
+          "sha256": "9ac756a7ff8d59b788b9d442cc28a16b6b2b68a4e15c1cb2f706d427d9b8a9d8",
+          "durationSeconds": 48.0
         }
       ],
       "developmentPreviews": [
@@ -837,7 +850,9 @@
       "steamNews": "https://store.steampowered.com/news/app/4628800/view/683019904491718365",
       "website": "https://ogostudiogames.com/",
       "memoryMinimum": "4 GB",
-      "demoAppId": 4675110
+      "demoAppId": 4675110,
+      "mediaChecked": "2027-01-01",
+      "mediaProvenance": "Founder-approved evergreen gameplay captures from January 1, 2027, Windows full version 2.1.19; responsive web and press derivatives; trailers use the two exact original studio delivery masters. Website media refresh approved; replacement Steam movie IDs and gallery publication pending verification."
     }
   }
 }
